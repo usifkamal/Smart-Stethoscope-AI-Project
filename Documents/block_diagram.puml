@@ -1,0 +1,36 @@
+@startuml Smart_Stethoscope_Block_Diagram
+!theme plain
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #2C3E50
+skinparam RectangleBorderColor #2C3E50
+skinparam PackageBorderColor #2C3E50
+
+title Smart Stethoscope — Block Diagram
+
+package "Microphone" {
+    rectangle "INMP441\nMEMS Mic" as MEMS
+    rectangle "Pre-Amp\n& Filter" as AMP
+    MEMS -right-> AMP
+}
+
+rectangle "Raspberry Pi\nZero 2 W" as RPI
+
+package "Output" {
+    rectangle "Green LED\n(Normal)" as LED_G
+    rectangle "Yellow LED\n(Warning)" as LED_Y
+    rectangle "Red LED\n(Critical)" as LED_R
+}
+
+rectangle "BLE" as BLE
+rectangle "Mobile App\nNotification" as APP
+rectangle "Record\nButton" as BTN
+
+AMP -right-> RPI : I2S
+BTN -up-> RPI
+RPI -right-> BLE --> APP
+RPI -down-> LED_G
+RPI -down-> LED_Y
+RPI -down-> LED_R
+
+@enduml

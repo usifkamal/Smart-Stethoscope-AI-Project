@@ -1,0 +1,59 @@
+@startuml Smart_Stethoscope_Flowchart
+!theme plain
+skinparam defaultFontName Arial
+skinparam defaultFontSize 12
+skinparam ArrowColor #2C3E50
+skinparam ActivityBackgroundColor #D6EAF8
+skinparam ActivityBorderColor #2C3E50
+skinparam ActivityDiamondBackgroundColor #FDEBD0
+skinparam ActivityDiamondBorderColor #E67E22
+
+title Smart Stethoscope — Flowchart
+
+start
+
+:Initialize System;
+
+repeat
+
+  if (Button Pressed?) then (Yes)
+
+    :Record Audio;
+
+    if (Signal Quality OK?) then (Yes)
+
+      :Preprocess Audio Signal;
+
+      :CNN Inference;
+
+      if (Confidence >= 85%?) then (Yes)
+
+        switch (Classification Result?)
+          case (Normal)
+            :Green LED ON;
+          case (Wheezes)
+            :Yellow LED ON;
+          case (Crackles)
+            :Yellow LED ON;
+          case (Both)
+            :Red LED ON;
+        endswitch
+
+        :Send Notification via BLE;
+
+      else (No)
+        :Inconclusive — Retry;
+      endif
+
+    else (No)
+      :Poor Signal — Retry;
+    endif
+
+  else (No)
+  endif
+
+repeat while (System Running?) is (Yes)
+
+stop
+
+@enduml

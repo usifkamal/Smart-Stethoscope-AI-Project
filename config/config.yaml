@@ -1,0 +1,83 @@
+# Smart Stethoscope Configuration
+# ================================
+
+# Audio capture settings
+audio:
+  sample_rate: 16000        # Hz (16kHz recommended for respiratory sounds)
+  channels: 1               # Mono
+  bit_depth: 16             # 16-bit PCM
+  chunk_size: 1024          # Samples per buffer
+  record_duration: 8        # Seconds per recording
+  format: "int16"
+
+# Signal processing
+signal_processing:
+  bandpass_low: 50          # Hz — lower cutoff
+  bandpass_high: 2500       # Hz — upper cutoff
+  filter_order: 4           # Butterworth filter order
+  heart_removal_cutoff: 200 # Hz — high-pass to remove heart sounds
+  noise_estimate_duration: 0.5  # Seconds of initial audio for noise profile
+  min_breath_duration: 1.0  # Minimum breath cycle duration (seconds)
+
+# Feature extraction
+features:
+  n_mels: 64               # Number of Mel filter banks
+  n_fft: 512               # FFT window size
+  hop_length: 128           # Hop length for STFT
+  n_mfcc: 13               # Number of MFCC coefficients
+  fmax: 2500               # Maximum frequency for Mel-spectrogram
+  target_shape: [64, 128]   # Target spectrogram shape (height, width)
+
+# Model inference
+model:
+  model_path: "models/respiratory_model.tflite"
+  num_classes: 4
+  class_names:
+    - "Normal"
+    - "Crackle"
+    - "Wheeze"
+    - "Both"
+  confidence_threshold: 0.70  # Minimum confidence for valid prediction
+  input_shape: [1, 64, 128, 1]  # [batch, height, width, channels]
+
+# Hardware GPIO (Raspberry Pi 4)
+gpio:
+  record_button: 4          # GPIO4 (Pin 7)
+  led_green: 17             # GPIO17 (Pin 11) — Normal
+  led_yellow: 27            # GPIO27 (Pin 13) — Suspicious
+  led_red: 22               # GPIO22 (Pin 15) — Critical
+
+# BLE settings
+ble:
+  device_name: "SmartStethoscope"
+  service_uuid: "12345678-1234-5678-1234-56789abcdef0"
+  result_char_uuid: "12345678-1234-5678-1234-56789abcdef1"
+  status_char_uuid: "12345678-1234-5678-1234-56789abcdef2"
+
+# Logging
+logging:
+  level: "INFO"
+  log_file: "logs/stethoscope.log"
+  db_path: "data/results.db"
+
+# Simulation mode (for testing without hardware)
+simulation:
+  enabled: false            # Set to true for PC testing
+  sample_audio_dir: "data/test_samples"
+
+# Training settings (for scripts/train_model.py)
+training:
+  learning_rate: 0.001
+  epochs: 100
+  batch_size: 32
+  augmentation: true        # SpecAugment + noise injection
+  class_balancing: true     # Oversample minority classes
+  early_stopping_patience: 15
+  lr_reduce_patience: 5
+  min_segment_duration: 0.5 # Minimum segment length in seconds
+
+# Deployment settings (Raspberry Pi 4)
+deployment:
+  num_threads: 4            # TFLite interpreter threads (RPi 4 has 4 cores)
+  use_xnnpack: true         # XNNPACK delegate for ARM NEON acceleration
+  power_saving: false       # Reduce CPU frequency for battery life

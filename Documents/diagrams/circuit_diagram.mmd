@@ -1,0 +1,30 @@
+flowchart TD
+    subgraph Power[Power]
+        BAT[LiPo Battery\n3.7V]
+        REG[3.3V Regulator]
+        BAT --> REG
+    end
+
+    subgraph Mic[Microphone]
+        INMP[INMP441\nMEMS Mic]
+        AMP[Pre-Amp\n& Filter]
+        INMP --> AMP
+    end
+
+    RPI[Raspberry Pi\nZero 2 W]
+
+    subgraph Output[Output]
+        LED_G[Green LED\nNormal]
+        LED_Y[Yellow LED\nWarning]
+        LED_R[Red LED\nCritical]
+    end
+
+    BLE[BLE]
+    APP[Mobile App]
+    BTN[Record\nButton]
+
+    REG --> RPI
+    AMP -->|I2S| RPI
+    BTN --> RPI
+    RPI --> LED_G & LED_Y & LED_R
+    RPI --> BLE --> APP

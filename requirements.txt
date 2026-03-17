@@ -1,0 +1,36 @@
+# Smart Stethoscope - PC/Development Dependencies
+# =================================================
+# Install: pip install -r requirements.txt
+
+# Core ML & Audio
+numpy>=1.23.0
+scipy>=1.9.0
+librosa>=0.10.0
+soundfile>=0.12.0
+
+# Model conversion (PyTorch → ONNX → TFLite)
+torch>=2.0.0
+torchvision>=0.15.0
+onnx>=1.14.0
+onnxruntime>=1.15.0
+tensorflow>=2.13.0
+tf2onnx>=1.14.0
+
+# TFLite runtime (for inference testing)
+tflite-runtime>=2.13.0; platform_machine != "x86_64"
+
+# Data handling
+pandas>=1.5.0
+PyYAML>=6.0
+scikit-learn>=1.2.0
+
+# Audio I/O
+PyAudio>=0.2.13
+sounddevice>=0.4.6
+
+# Visualization (for testing/debugging)
+matplotlib>=3.7.0
+
+# Utilities
+tqdm>=4.65.0
+requests>=2.31.0

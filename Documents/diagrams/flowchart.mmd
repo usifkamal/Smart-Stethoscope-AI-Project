@@ -1,0 +1,34 @@
+flowchart TD
+    START([Start])
+    INIT[Initialize System]
+    WAIT{Button\nPressed?}
+    RECORD[Record Audio\n5-10 seconds]
+    QUALITY{Signal\nQuality OK?}
+    BAD[Poor Signal\nRetry]
+    PREPROC[Preprocess\nAudio Signal]
+    INFER[CNN Inference]
+    CONF{Confidence\n>= 85%?}
+    LOW[Inconclusive\nRetry]
+    RESULT{Classification\nResult?}
+    NORM[Normal\nGreen LED]
+    WHEEZE[Wheezes\nYellow LED]
+    CRACKLE[Crackles\nYellow LED]
+    BOTH[Both\nRed LED]
+    NOTIFY[Send Notification\nvia BLE]
+    AGAIN{Another\nRecording?}
+    SHUT([End])
+
+    START --> INIT --> WAIT
+    WAIT -->|No| WAIT
+    WAIT -->|Yes| RECORD --> QUALITY
+    QUALITY -->|No| BAD --> WAIT
+    QUALITY -->|Yes| PREPROC --> INFER --> CONF
+    CONF -->|No| LOW --> WAIT
+    CONF -->|Yes| RESULT
+    RESULT -->|Normal| NORM
+    RESULT -->|Wheeze| WHEEZE
+    RESULT -->|Crackle| CRACKLE
+    RESULT -->|Both| BOTH
+    NORM & WHEEZE & CRACKLE & BOTH --> NOTIFY --> AGAIN
+    AGAIN -->|Yes| WAIT
+    AGAIN -->|No| SHUT

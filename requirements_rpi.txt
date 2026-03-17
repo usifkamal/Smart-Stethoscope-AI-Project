@@ -1,0 +1,32 @@
+# Smart Stethoscope - Raspberry Pi 4 Dependencies
+# =================================================
+# Install: pip install -r requirements_rpi.txt
+
+# Core processing
+numpy>=1.23.0
+scipy>=1.9.0
+librosa>=0.10.0
+soundfile>=0.12.0
+
+# TFLite runtime (lightweight, no full TensorFlow needed)
+tflite-runtime>=2.13.0
+
+# Data handling
+PyYAML>=6.0
+pandas>=1.5.0
+
+# Audio I/O
+PyAudio>=0.2.13
+
+# GPIO control
+RPi.GPIO>=0.7.1
+gpiozero>=2.0
+
+# BLE server
+dbus-python>=1.3.2
+
+# Database
+# (SQLite3 is built into Python)
+
+# Utilities
+tqdm>=4.65.0

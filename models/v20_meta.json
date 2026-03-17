@@ -1,0 +1,16 @@
+{
+  "version": "v20",
+  "num_classes": 4,
+  "class_names": [
+    "Normal",
+    "Crackle",
+    "Wheeze",
+    "Both"
+  ],
+  "architecture": "V14 CNN + V19 SE attention (4-class)",
+  "test_accuracy": 0.7084826827049255,
+  "best_val_accuracy": 0.7168458700180054,
+  "train_time_min": 382.6,
+  "trainable_params": 462262,
+  "tflite_size_mb": 0.89
+}
